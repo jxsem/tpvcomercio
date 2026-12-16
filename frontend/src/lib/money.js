@@ -50,6 +50,12 @@ export const gramsToApi = (grams) => formatScaled(grams, 3)
 /** 742 → "0,742" */
 export const formatKg = (grams) => kg.format(grams / 1000)
 
+/** Cantidad de la API ("2.000", "0.742") → "2" o "0,742 kg" según el producto. */
+export function formatQuantity(apiQuantity, isWeighted) {
+  const grams = parseGrams(apiQuantity) ?? 0
+  return isWeighted ? `${formatKg(grams)} kg` : String(grams / 1000)
+}
+
 /**
  * Subtotal de una línea en céntimos, con el mismo redondeo que el servidor
  * (cantidad × precio, a céntimos, mitad hacia arriba).

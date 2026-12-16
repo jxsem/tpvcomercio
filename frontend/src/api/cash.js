@@ -16,3 +16,6 @@ export const openCash = (opening_amount) =>
 
 export const closeCash = (closing_amount) =>
   api('/cash/close', { method: 'POST', body: { closing_amount } })
+
+/** Solo admin. date: "YYYY-MM-DD" (por defecto, hoy en la hora del negocio). */
+export const getDailySummary = (date) => api('/cash/daily-summary', { params: { date } })
